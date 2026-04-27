@@ -1,0 +1,15 @@
+{
+  "severity_weights": {
+    "CO2": 0.2,
+    "Temp": 0.2,
+    "GlacierLoss": 0.26,
+    "SeaLevel": 0.12,
+    "Exposure": 0.14,
+    "Damage": 0.08
+  },
+  "scenario_growth_ppm_per_year": {
+    "Low emission": 0.8,
+    "Medium emission": 1.8,
+    "High emission": 2.8
+  }
+}

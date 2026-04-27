@@ -1,0 +1,59 @@
+================================================================
+Impact Chain Analysis Results
+================================================================
+
+Data rows: 60 | Year range: 1961-2020
+
+[1] Chain regression
+CO2 -> Temp: R²=0.9245, coef_CO2=0.010832
+Temp+CO2 -> GlacierLoss: R²=0.9772, coef_Temp=0.186789, coef_CO2=0.241029
+GlacierLoss+Temp -> SeaLevel(mm): R²=0.9797, coefs=[4.168323, 29.428559]
+Glacier_loss_intensity_mwe+Temp_anomaly+CO2_ppm+Precip_mm -> Wheat: R²=0.9693, MAE=21,348,947, RMSE=26,926,703
+
+[2] Time-split validation (RandomForest on Wheat)
+Train years: 1961-2008
+Test years:  2009-2020
+Test R²=-3.4194, Test RMSE=83,228,198
+
+[2b] Chain validation (time-split on each link)
+CO2 -> Temp: test R²=0.7029, test RMSE=0.0780
+Temp+CO2 -> GlacierLoss: test R²=-0.3693, test RMSE=3.2537
+GlacierLoss+Temp -> SeaLevel: test R²=0.3541, test RMSE=11.2451
+Direction checks: CO2 -> Temp (coef > 0)=PASS, Temp -> GlacierLoss (coef > 0)=PASS, GlacierLoss -> SeaLevel (coef > 0)=PASS
+Scenario ranking check (2050, High>Medium>Low): PASS
+
+[2c] R² improvement experiments (for Temp/CO2 -> GlacierLoss)
+Best experiment: OLS_raw | mean R²=-0.0926 | std=0.4788
+Details saved to r2_improvement_experiments.csv
+
+[3] Output figures
+- fig_impact_chain_trends.svg
+- fig_impact_chain_correlation_heatmap.svg
+- fig_impact_chain_year_feature_heatmap.svg
+- fig_impact_chain_relationships.svg
+- fig_impact_chain_feature_importance.svg
+- fig_impact_chain_scenarios_severity.svg
+- output/03_societal_layer/fig_flood_population_exposure.svg
+- fig_impact_chain_validation.svg
+- fig_r2_improvement_experiments.svg
+- impact_chain_scenarios_2021_2050.csv
+- r2_improvement_experiments.csv
+
+[4] Scenario setup
+Low/Medium/High annual CO2 growth: 0.8 / 1.8 / 2.8 ppm per year
+Sea level uses real historical dataset merged by year (not proxy).
+
+[5] Societal proxies (illustrative, not high-res flood mapping)
+Flood_coastal_pressure_mm = max(0, Sea_level_mm - Sea_level at first year in series).
+Exposure: z(Flood_pressure) * z(Population), then z-scored vs history.
+Damage proxy: GDP * (Flood_pressure+1)^1.25 / 1e12, then z-scored.
+Population/GDP in scenarios: linear extrapolation from historical trend.
+Data: datasets/population + datasets/gdp (World Bank via DataHub).
+
+Societal outputs folder: output/03_societal_layer/
+- fig_flood_population_exposure.svg
+- scenarios_societal_columns_2021_2050.csv
+Societal data folder: data/03_societal_layer/
+- world_socio_indicators.csv
+- societal_indicators_merged_1961_2020.csv (from build_impact_chain_dataset)
+================================================================

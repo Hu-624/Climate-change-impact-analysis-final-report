@@ -1,0 +1,13 @@
+# Large raw datasets
+data/01_midterm/gpcc/*.nc
+data/01_midterm/Production_Crops_Livestock_E_All_Data_*.csv
+
+# Archives
+*.zip
+*.rar
+*.7z
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
